@@ -30,16 +30,19 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'Mahesh Realty Verse' }],
   icons: {
-    icon: '/mrv-logo.png',
-    shortcut: '/mrv-logo.png',
-    apple: '/mrv-logo.png',
+    icon: [
+      { url: '/mrv-logo-clean.png', type: 'image/png' },
+      { url: '/favicon.ico' },
+    ],
+    shortcut: '/mrv-logo-clean.png',
+    apple: '/mrv-logo-clean.png',
   },
   openGraph: {
     title: 'Mahesh Realty Verse — Curated Real Estate',
     description: 'Exclusive properties across Vijayawada, Amaravathi & Chirala.',
     url: 'https://maheshrealtyverse.com',
     siteName: 'Mahesh Realty Verse',
-    images: [{ url: '/mrv-logo.png' }],
+    images: [{ url: '/mrv-logo-clean.png' }],
     locale: 'en_IN',
     type: 'website',
   },
