@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Geist, Prata } from 'next/font/google';
 import './globals.css';
+import { SITE_URL } from '@/lib/seo';
 
 const geistSans = Geist({
   subsets: ['latin'],
@@ -17,6 +18,7 @@ const displaySerif = Prata({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: 'Mahesh Realty Verse (MRV) | Curated Real Estate Vijayawada, Amaravathi, Chirala',
   description:
     'Discover curated luxury real estate across Vijayawada, Amaravathi, and Chirala. Verified residential villas, apartments, and prime plots with dedicated advisory support.',
@@ -40,7 +42,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Mahesh Realty Verse — Curated Real Estate',
     description: 'Exclusive properties across Vijayawada, Amaravathi & Chirala.',
-    url: 'https://maheshrealtyverse.com',
+    url: SITE_URL,
     siteName: 'Mahesh Realty Verse',
     images: [{ url: '/mrv-logo-clean.png' }],
     locale: 'en_IN',

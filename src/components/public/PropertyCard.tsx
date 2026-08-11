@@ -23,6 +23,8 @@ export default function PropertyCard({ property, onInterestedClick }: PropertyCa
     ? property.projectName
     : property.projectCode;
 
+  const imageAlt = `${displayName} - ${property.category || 'Real estate listing'} in ${property.area ? property.area + ', ' : ''}${property.region}`;
+
   const handleCardClick = (e: React.MouseEvent) => {
     const target = e.target as HTMLElement;
     if (target.closest('button') || target.closest('a')) {
@@ -40,7 +42,7 @@ export default function PropertyCard({ property, onInterestedClick }: PropertyCa
       <div className="relative h-36 sm:h-64 w-full overflow-hidden bg-[#f4f0ea]">
         <img
           src={imageSrc}
-          alt={displayName}
+          alt={imageAlt}
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#ffffff]/40 via-transparent to-transparent opacity-60" />
@@ -51,76 +53,82 @@ export default function PropertyCard({ property, onInterestedClick }: PropertyCa
           <span className="truncate">{property.projectCode}</span>
         </div>
 
-        {/* Region Badge (Hidden on small mobile to avoid header clutter) */}
+        {/* Region Badge */}
         <div className="hidden sm:block absolute top-3 right-3 bg-[#1a1a24]/85 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] font-sans font-medium text-[#ffffff] uppercase tracking-wider border border-white/10">
           {property.region}
         </div>
 
         {/* Category Badge */}
         {property.visibility?.category && property.category && (
-          <div className="absolute bottom-2 left-2 sm:bottom-3 sm:left-3 bg-[#1a1a24] text-[#ffffff] font-sans font-medium text-[7px] sm:text-[9px] uppercase tracking-wider px-1.5 py-0.5 sm:px-2.5 sm:py-1 rounded-full shadow">
+          <div className="absolute bottom-2 left-2 sm:bottom-3 sm:left-3 bg-[#f4f0ea]/90 backdrop-blur-md px-1.5 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[7px] sm:text-[10px] font-sans font-medium text-[#B89A5A] uppercase tracking-wider border border-[#e8e4db] max-w-[85%] truncate">
             {property.category}
           </div>
         )}
       </div>
 
-      {/* Card Body */}
-      <div className="p-2.5 sm:p-5 flex-1 flex flex-col justify-between space-y-2 sm:space-y-3 min-w-0 overflow-hidden">
-        <div className="min-w-0">
-          {/* Property Title */}
-          <h3 className="font-display text-xs sm:text-lg font-normal text-[#1a1a24] group-hover:text-[#B89A5A] transition-colors line-clamp-1 leading-snug">
-            {displayName}
-          </h3>
-
-          {/* Location */}
+      {/* Content Container */}
+      <div className="p-3 sm:p-6 flex-1 flex flex-col justify-between space-y-2 sm:space-y-4 min-w-0">
+        <div className="space-y-1 sm:space-y-2 min-w-0">
+          {/* Location Line */}
           {property.visibility?.location && (
-            <p className="mt-0.5 text-[9px] sm:text-xs text-[#66667a] flex items-center gap-1 line-clamp-1 font-sans font-normal">
+            <p className="text-[8px] sm:text-[11px] font-sans text-[#888899] font-medium flex items-center gap-1 leading-tight truncate">
               <MapPin className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 text-[#B89A5A] shrink-0" />
-              <span className="truncate">{property.area ? `${property.area}, ${property.location}` : property.location}</span>
+              <span className="truncate">{property.area ? `${property.area}, ${property.region}` : property.region}</span>
             </p>
           )}
 
-          {/* Key Specs Pills */}
-          <div className="mt-1.5 sm:mt-3 flex flex-wrap gap-1 text-[8px] sm:text-[10px] text-[#4a4a5a] font-sans">
+          {/* Title */}
+          <h3 className="font-sans text-xs sm:text-xl font-semibold text-[#1a1a24] group-hover:text-[#B89A5A] transition-colors leading-snug line-clamp-2">
+            {displayName}
+          </h3>
+
+          {/* Key Attributes Pills */}
+          <div className="pt-0.5 sm:pt-1 flex flex-wrap items-center gap-1 sm:gap-1.5 text-[7px] sm:text-[10px] text-[#66667a] font-sans font-medium">
             {property.visibility?.size && property.size && (
-              <span className="bg-[#f5f2eb] px-1 py-0.5 sm:px-2.5 sm:py-1 rounded border border-[#e8e4db] font-normal truncate max-w-full">
+              <span className="bg-[#faf8f5] px-1.5 py-0.5 sm:px-2 sm:py-1 rounded-md border border-[#e8e4db] shrink-0">
                 {property.size}
               </span>
             )}
             {property.visibility?.size && property.bhk && (
-              <span className="bg-[#f5f2eb] px-1 py-0.5 sm:px-2.5 sm:py-1 rounded border border-[#B89A5A]/40 font-medium text-[#B89A5A]">
+              <span className="bg-[#faf8f5] px-1.5 py-0.5 sm:px-2 sm:py-1 rounded-md border border-[#e8e4db] shrink-0 text-[#B89A5A]">
                 {property.bhk}
+              </span>
+            )}
+            {property.visibility?.reraNumber && property.reraNumber && (
+              <span className="bg-[#faf8f5] px-1.5 py-0.5 sm:px-2 sm:py-1 rounded-md border border-[#e8e4db] shrink-0 text-[#B89A5A] hidden sm:inline">
+                RERA
               </span>
             )}
           </div>
         </div>
 
-        {/* Pricing & Actions Row — 100% Overflow Safe */}
-        <div className="pt-2 sm:pt-3 border-t border-[#e8e4db] flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2 min-w-0">
+        {/* Footer Row: Price & Action */}
+        <div className="pt-2 sm:pt-3 border-t border-[#e8e4db] flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2 min-w-0 font-sans">
           <div className="min-w-0">
-            <span className="block text-[7px] sm:text-[9px] font-sans uppercase tracking-wider text-[#888899] font-medium leading-none">
+            <span className="block text-[7px] sm:text-[9px] uppercase tracking-wider text-[#888899] font-medium">
               Quoted Price
             </span>
             {property.visibility?.quotedPrice && property.quotedPrice ? (
-              <span className="text-[11px] sm:text-base font-sans font-semibold text-[#B89A5A] leading-tight block truncate">
+              <span className="font-sans text-xs sm:text-lg font-semibold text-[#B89A5A] leading-tight block truncate">
                 {typeof property.quotedPrice === 'number'
                   ? `₹ ${property.quotedPrice.toLocaleString('en-IN')}`
                   : property.quotedPrice}
               </span>
             ) : (
-              <span className="text-[9px] sm:text-xs italic text-slate-500 font-sans block truncate">Price on Request</span>
+              <span className="font-sans text-[9px] sm:text-xs italic text-slate-400 block truncate">
+                Price on Request
+              </span>
             )}
           </div>
 
-          <div className="flex items-center gap-1 font-sans w-full sm:w-auto shrink-0">
+          <div className="flex items-center gap-1 sm:gap-1.5 shrink-0 pt-0.5 sm:pt-0">
             {onInterestedClick && (
               <button
-                type="button"
                 onClick={(e) => {
                   e.stopPropagation();
                   onInterestedClick(property);
                 }}
-                className="flex-1 sm:flex-initial py-1 sm:py-2 px-2 sm:px-3 text-[8px] sm:text-[10px] font-semibold uppercase tracking-wider text-[#ffffff] bg-[#1a1a24] hover:bg-[#B89A5A] rounded-md sm:rounded-full transition-all shadow-sm shrink-0 text-center flex items-center justify-center"
+                className="w-full sm:w-auto px-2 py-1 sm:px-3 sm:py-1.5 bg-[#1a1a24] hover:bg-[#B89A5A] text-[#ffffff] rounded-lg sm:rounded-xl text-[8px] sm:text-[10px] font-sans font-medium uppercase tracking-wider transition-colors shadow-sm text-center"
               >
                 Interested
               </button>
@@ -129,10 +137,10 @@ export default function PropertyCard({ property, onInterestedClick }: PropertyCa
             <Link
               href={`/property/${property._id}`}
               onClick={(e) => e.stopPropagation()}
-              className="p-1 sm:p-2 text-[#1a1a24] hover:text-[#B89A5A] bg-[#f5f2eb] hover:bg-[#e8e4db] rounded-md sm:rounded-full transition-colors border border-[#e8e4db] shrink-0 flex items-center justify-center"
-              title="View Property"
+              className="p-1 sm:p-2 rounded-lg sm:rounded-xl bg-[#faf8f5] text-[#1a1a24] hover:bg-[#1a1a24] hover:text-[#ffffff] transition-all border border-[#e8e4db] shrink-0 hidden sm:flex items-center justify-center"
+              title="View Property Details"
             >
-              <ArrowUpRight className="w-3 h-3 sm:w-4 sm:h-4" />
+              <ArrowUpRight className="w-3.5 h-3.5" />
             </Link>
           </div>
         </div>
