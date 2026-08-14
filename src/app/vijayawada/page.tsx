@@ -2,6 +2,9 @@ import type { Metadata } from 'next';
 import VijayawadaClient from '@/components/public/VijayawadaClient';
 import { SITE_URL, DEFAULT_SEO, getCanonicalUrl, generateBreadcrumbSchema } from '@/lib/seo';
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export const metadata: Metadata = {
   title: 'Properties in Vijayawada | Real Estate Advisory | Mahesh Realty Verse',
   description:

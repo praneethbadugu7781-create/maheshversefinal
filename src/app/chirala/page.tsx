@@ -2,6 +2,9 @@ import type { Metadata } from 'next';
 import ChiralaClient from '@/components/public/ChiralaClient';
 import { SITE_URL, DEFAULT_SEO, getCanonicalUrl, generateBreadcrumbSchema } from '@/lib/seo';
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export const metadata: Metadata = {
   title: 'Properties in Chirala | Real Estate Advisory | Mahesh Realty Verse',
   description:

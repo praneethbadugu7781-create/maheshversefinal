@@ -14,14 +14,12 @@ interface PropertyCardProps {
 export default function PropertyCard({ property, onInterestedClick }: PropertyCardProps) {
   const router = useRouter();
 
-  const hasImages = property.visibility?.images && property.images && property.images.length > 0;
+  const hasImages = property.visibility?.images !== false && property.images && property.images.length > 0;
   const imageSrc = hasImages
     ? property.images![0]
     : 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&auto=format&fit=crop&q=80';
 
-  const displayName = property.visibility?.projectName && property.projectName
-    ? property.projectName
-    : property.projectCode;
+  const displayName = property.projectName || property.projectCode;
 
   const imageAlt = `${displayName} - ${property.category || 'Real estate listing'} in ${property.area ? property.area + ', ' : ''}${property.region}`;
 
@@ -59,7 +57,7 @@ export default function PropertyCard({ property, onInterestedClick }: PropertyCa
         </div>
 
         {/* Category Badge */}
-        {property.visibility?.category && property.category && (
+        {property.visibility?.category !== false && property.category && (
           <div className="absolute bottom-2 left-2 sm:bottom-3 sm:left-3 bg-[#f4f0ea]/90 backdrop-blur-md px-1.5 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[7px] sm:text-[10px] font-sans font-medium text-[#B89A5A] uppercase tracking-wider border border-[#e8e4db] max-w-[85%] truncate">
             {property.category}
           </div>
@@ -70,7 +68,7 @@ export default function PropertyCard({ property, onInterestedClick }: PropertyCa
       <div className="p-3 sm:p-6 flex-1 flex flex-col justify-between space-y-2 sm:space-y-4 min-w-0">
         <div className="space-y-1 sm:space-y-2 min-w-0">
           {/* Location Line */}
-          {property.visibility?.location && (
+          {property.visibility?.location !== false && (
             <p className="text-[8px] sm:text-[11px] font-sans text-[#888899] font-medium flex items-center gap-1 leading-tight truncate">
               <MapPin className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 text-[#B89A5A] shrink-0" />
               <span className="truncate">{property.area ? `${property.area}, ${property.region}` : property.region}</span>
@@ -84,17 +82,17 @@ export default function PropertyCard({ property, onInterestedClick }: PropertyCa
 
           {/* Key Attributes Pills */}
           <div className="pt-0.5 sm:pt-1 flex flex-wrap items-center gap-1 sm:gap-1.5 text-[7px] sm:text-[10px] text-[#66667a] font-sans font-medium">
-            {property.visibility?.size && property.size && (
+            {property.visibility?.size !== false && property.size && (
               <span className="bg-[#faf8f5] px-1.5 py-0.5 sm:px-2 sm:py-1 rounded-md border border-[#e8e4db] shrink-0">
                 {property.size}
               </span>
             )}
-            {property.visibility?.size && property.bhk && (
+            {property.visibility?.size !== false && property.bhk && (
               <span className="bg-[#faf8f5] px-1.5 py-0.5 sm:px-2 sm:py-1 rounded-md border border-[#e8e4db] shrink-0 text-[#B89A5A]">
                 {property.bhk}
               </span>
             )}
-            {property.visibility?.reraNumber && property.reraNumber && (
+            {property.visibility?.reraNumber !== false && property.reraNumber && (
               <span className="bg-[#faf8f5] px-1.5 py-0.5 sm:px-2 sm:py-1 rounded-md border border-[#e8e4db] shrink-0 text-[#B89A5A] hidden sm:inline">
                 RERA
               </span>
@@ -108,7 +106,7 @@ export default function PropertyCard({ property, onInterestedClick }: PropertyCa
             <span className="block text-[7px] sm:text-[9px] uppercase tracking-wider text-[#888899] font-medium">
               Quoted Price
             </span>
-            {property.visibility?.quotedPrice && property.quotedPrice ? (
+            {property.visibility?.quotedPrice !== false && property.quotedPrice ? (
               <span className="font-sans text-xs sm:text-lg font-semibold text-[#B89A5A] leading-tight block truncate">
                 {typeof property.quotedPrice === 'number'
                   ? `₹ ${property.quotedPrice.toLocaleString('en-IN')}`

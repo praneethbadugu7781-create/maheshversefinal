@@ -71,7 +71,6 @@ export default function HomePageClient() {
   useEffect(() => {
     const loadData = async () => {
       try {
-        await fetch('/api/seed');
         const res = await fetch('/api/public/properties');
         const data = await res.json();
         if (data.success) {

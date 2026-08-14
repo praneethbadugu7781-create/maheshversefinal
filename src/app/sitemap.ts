@@ -3,6 +3,9 @@ import { connectToDatabase } from '@/lib/db';
 import Property from '@/lib/models/Property';
 import { SITE_URL } from '@/lib/seo';
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: MetadataRoute.Sitemap = [
     {

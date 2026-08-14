@@ -3,28 +3,29 @@ import { PublicProperty, PropertyVisibility } from '@/types';
 
 /**
  * Server-Side Field Privacy Sanitizer
- * Absolutely guarantees that internal fields (customerName, finalPrice)
- * and fields marked public: OFF are NEVER exposed in public API payloads.
+ * Guaranteed real-time public sanitizer.
+ * Internal fields (customerName, finalPrice) are NEVER exposed.
+ * Public visibility fields default to TRUE unless explicitly set to false.
  */
 export function sanitizePropertyForPublic(property: any): PublicProperty {
-  // Convert mongoose doc to plain object if needed
   const doc = typeof property.toObject === 'function' ? property.toObject() : { ...property };
 
-  const vis: PropertyVisibility = doc.visibility || {
-    projectName: true,
-    location: true,
-    category: true,
-    size: true,
-    quotedPrice: true,
-    loanDetails: true,
-    cardRate: true,
-    reraNumber: true,
-    lpNumber: true,
-    expectedDeliveryDate: true,
-    landShare: true,
-    amenities: true,
-    nearbyLandmarks: true,
-    images: true,
+  const visInput = doc.visibility || {};
+  const vis: PropertyVisibility = {
+    projectName: visInput.projectName !== false,
+    location: visInput.location !== false,
+    category: visInput.category !== false,
+    size: visInput.size !== false,
+    quotedPrice: visInput.quotedPrice !== false,
+    loanDetails: visInput.loanDetails !== false,
+    cardRate: visInput.cardRate !== false,
+    reraNumber: visInput.reraNumber !== false,
+    lpNumber: visInput.lpNumber !== false,
+    expectedDeliveryDate: visInput.expectedDeliveryDate !== false,
+    landShare: visInput.landShare !== false,
+    amenities: visInput.amenities !== false,
+    nearbyLandmarks: visInput.nearbyLandmarks !== false,
+    images: visInput.images !== false,
   };
 
   const publicProperty: PublicProperty = {
@@ -36,11 +37,10 @@ export function sanitizePropertyForPublic(property: any): PublicProperty {
     visibility: vis,
   };
 
-  // 1. NEVER include internal confidential fields
-  // doc.customerName and doc.finalPrice are strictly discarded here.
+  // 1. NEVER include internal confidential fields (customerName, finalPrice)
 
-  // 2. Project Name vs Project Code
-  if (vis.projectName) {
+  // 2. Project Name
+  if (vis.projectName && doc.projectName) {
     publicProperty.projectName = doc.projectName;
   }
 
