@@ -23,7 +23,10 @@ function AmaravathiContent() {
       if (filters.area) params.set('area', filters.area);
       if (filters.search) params.set('search', filters.search);
 
-      const res = await fetch(`/api/public/properties?${params.toString()}`);
+      const res = await fetch(`/api/public/properties?${params.toString()}`, {
+        cache: 'no-store',
+        headers: { 'Cache-Control': 'no-cache' },
+      });
       const data = await res.json();
       if (data.success) {
         setProperties(data.properties || []);

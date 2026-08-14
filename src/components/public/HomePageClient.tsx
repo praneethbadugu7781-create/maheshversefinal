@@ -71,7 +71,10 @@ export default function HomePageClient() {
   useEffect(() => {
     const loadData = async () => {
       try {
-        const res = await fetch('/api/public/properties');
+        const res = await fetch('/api/public/properties', {
+          cache: 'no-store',
+          headers: { 'Cache-Control': 'no-cache' },
+        });
         const data = await res.json();
         if (data.success) {
           setFeaturedProperties(data.properties || []);

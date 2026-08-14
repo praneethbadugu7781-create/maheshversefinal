@@ -28,10 +28,19 @@ export async function GET(
     // Perform Server-Side Privacy Sanitization
     const sanitized = sanitizePropertyForPublic(property);
 
-    return NextResponse.json({
-      success: true,
-      property: sanitized,
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        property: sanitized,
+      },
+      {
+        headers: {
+          'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0',
+          Pragma: 'no-cache',
+          Expires: '0',
+        },
+      }
+    );
   } catch (error: any) {
     return NextResponse.json({ success: false, error: error.message }, { status: 500 });
   }
