@@ -114,7 +114,7 @@ export default function HomePageClient() {
       <Navbar />
 
       <main className="flex-1">
-        {/* SECTION 1: CINEMATIC MULTI-SCENE PARALLAX HERO */}
+        {/* 1. CINEMATIC MULTI-SCENE PARALLAX HERO */}
         <section
           ref={heroRef}
           className="relative h-screen w-full overflow-hidden bg-[#09090b] flex flex-col justify-between p-6 sm:p-12 lg:p-16 select-none"
@@ -140,7 +140,7 @@ export default function HomePageClient() {
               >
                 <img
                   src={HERO_SCENES[currentScene].image}
-                  alt="Mahesh Realty Verse Luxury Real Estate in Vijayawada, Amaravathi, Chirala"
+                  alt="Mahesh Realty Verse Luxury Real Estate"
                   className="w-full h-full object-cover filter brightness-[0.75] contrast-[1.08]"
                 />
               </motion.div>
@@ -221,242 +221,275 @@ export default function HomePageClient() {
           </motion.div>
         </section>
 
-        {/* SECTION 2: 2-COLUMN MOBILE REGIONAL PORTFOLIOS */}
-        <section className="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#e8e4db] pb-6">
-            <div>
-              <span className="text-[10px] sm:text-[11px] font-sans font-semibold uppercase tracking-[0.20em] text-[#B89A5A] block">
-                CURATED REGIONAL MARKET SEGMENTS
-              </span>
-              <h2 className="font-sans text-2xl sm:text-4xl font-semibold text-[#1a1a24] mt-1">
-                Explore Market Portfolios
-              </h2>
+        {/* 2. QUICK STATS BAR */}
+        <section className="bg-[#ffffff] border-b border-[#e8e4db] py-6 font-sans">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8 text-center">
+            <div className="p-3">
+              <span className="block font-display text-2xl sm:text-4xl text-[#B89A5A]">100%</span>
+              <span className="text-[10px] sm:text-xs text-[#66667a] uppercase tracking-wider font-medium mt-1 block">Verified Properties</span>
             </div>
-            <p className="text-xs sm:text-sm text-[#66667a] font-normal max-w-md font-sans leading-relaxed">
-              Vetted property portfolios matching high-growth corridors across Andhra Pradesh.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 font-sans">
-            {/* Vijayawada Card */}
-            <Link
-              href="/vijayawada"
-              className="group relative h-[260px] sm:h-[420px] rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg border border-[#e8e4db] hover:border-[#B89A5A] transition-all duration-500"
-            >
-              <img
-                src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&auto=format&fit=crop&q=80"
-                alt="Vijayawada Luxury Real Estate - Gollapudi, Kanuru, Tadepalli"
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 filter brightness-[0.85]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#09090b]/90 via-[#09090b]/40 to-transparent" />
-              <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-8 space-y-1.5 sm:space-y-2">
-                <span className="text-[8px] sm:text-[10px] font-sans font-semibold uppercase tracking-[0.18em] text-[#B89A5A]">
-                  PRIMARY URBAN ZONE
-                </span>
-                <h3 className="font-sans text-sm sm:text-2xl font-semibold text-white group-hover:text-[#B89A5A] transition-colors">
-                  Vijayawada Market
-                </h3>
-                <p className="text-[9px] sm:text-xs text-slate-300 line-clamp-1 font-normal">
-                  Gollapudi, Kanuru, Tadepalli, West Bypass
-                </p>
-              </div>
-            </Link>
-
-            {/* Amaravathi Card */}
-            <Link
-              href="/amaravathi"
-              className="group relative h-[260px] sm:h-[420px] rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg border border-[#e8e4db] hover:border-[#B89A5A] transition-all duration-500"
-            >
-              <img
-                src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&auto=format&fit=crop&q=80"
-                alt="Amaravathi Capital Real Estate - Secretariat Road, Neerukonda"
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 filter brightness-[0.85]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#09090b]/90 via-[#09090b]/40 to-transparent" />
-              <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-8 space-y-1.5 sm:space-y-2">
-                <span className="text-[8px] sm:text-[10px] font-sans font-semibold uppercase tracking-[0.18em] text-[#B89A5A]">
-                  CAPITAL CORRIDOR
-                </span>
-                <h3 className="font-sans text-sm sm:text-2xl font-semibold text-white group-hover:text-[#B89A5A] transition-colors">
-                  Amaravathi Capital
-                </h3>
-                <p className="text-[9px] sm:text-xs text-slate-300 line-clamp-1 font-normal">
-                  Secretariat Road, Neerukonda, Penumaka
-                </p>
-              </div>
-            </Link>
-
-            {/* Chirala Card */}
-            <Link
-              href="/chirala"
-              className="col-span-2 lg:col-span-1 group relative h-[260px] sm:h-[420px] rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg border border-[#e8e4db] hover:border-[#B89A5A] transition-all duration-500"
-            >
-              <img
-                src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&auto=format&fit=crop&q=80"
-                alt="Chirala Beach Zone Real Estate - Vodarevu Beach Villas"
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 filter brightness-[0.85]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#09090b]/90 via-[#09090b]/40 to-transparent" />
-              <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-8 space-y-1.5 sm:space-y-2">
-                <span className="text-[8px] sm:text-[10px] font-sans font-semibold uppercase tracking-[0.18em] text-[#B89A5A]">
-                  COASTAL CORRIDOR
-                </span>
-                <h3 className="font-sans text-sm sm:text-2xl font-semibold text-white group-hover:text-[#B89A5A] transition-colors">
-                  Chirala Beach Zone
-                </h3>
-                <p className="text-[9px] sm:text-[11px] text-slate-300 line-clamp-1 font-normal">
-                  Vodarevu Corridor, Beach Villas, Highway Land
-                </p>
-              </div>
-            </Link>
+            <div className="p-3 border-l border-[#e8e4db]">
+              <span className="block font-display text-2xl sm:text-4xl text-[#1a1a24]">3</span>
+              <span className="text-[10px] sm:text-xs text-[#66667a] uppercase tracking-wider font-medium mt-1 block">Key Regions</span>
+            </div>
+            <div className="p-3 border-l border-[#e8e4db]">
+              <span className="block font-display text-2xl sm:text-4xl text-[#B89A5A]">Direct</span>
+              <span className="text-[10px] sm:text-xs text-[#66667a] uppercase tracking-wider font-medium mt-1 block">Advisory Support</span>
+            </div>
+            <div className="p-3 border-l border-[#e8e4db]">
+              <span className="block font-display text-2xl sm:text-4xl text-[#1a1a24]">Zero</span>
+              <span className="text-[10px] sm:text-xs text-[#66667a] uppercase tracking-wider font-medium mt-1 block">Middleman Inflation</span>
+            </div>
           </div>
         </section>
 
-        {/* SECTION 3: BESPOKE REAL ESTATE BRAND ADVISORY & BESPOKE HEADQUARTERS BANNER */}
-        <section className="py-16 sm:py-24 bg-[#ffffff] border-y border-[#e8e4db]">
+        {/* 3. REGIONAL MARKET SEGMENTS — 2 COLUMNS ON MOBILE */}
+        <section className="py-16 sm:py-24 bg-[#faf8f5]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-              <div className="lg:col-span-6 space-y-6">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#faf8f5] border border-[#B89A5A]/40 text-[#B89A5A] text-[10px] font-sans font-semibold uppercase tracking-[0.18em]">
-                  <Building2 className="w-3.5 h-3.5" /> Mahesh Realty Verse Advisory
-                </div>
-
-                <h2 className="font-sans text-2xl sm:text-5xl font-semibold text-[#1a1a24] tracking-tight leading-[1.15]">
-                  Redefining Andhra Pradesh&apos;s <br />
-                  <span className="text-[#B89A5A] font-semibold">Real Estate Universe.</span>
+            <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-14">
+              <div>
+                <span className="text-[10px] sm:text-[11px] font-sans font-medium uppercase tracking-[0.14em] text-[#B89A5A]">
+                  REGIONAL PORTFOLIOS
+                </span>
+                <h2 className="font-display text-3xl sm:text-5xl font-normal text-[#1a1a24] mt-1 sm:mt-2">
+                  Explore Markets
                 </h2>
-
-                <p className="text-xs sm:text-base text-[#66667a] font-normal leading-relaxed font-sans">
-                  Mahesh Realty Verse (MRV) is Vijayawada, Amaravathi, and Chirala&apos;s premier real estate consultancy. Founded with a vision to streamline real estate transactions without middleman markup, MRV acts as your trusted property partner from initial discovery to final possession.
-                </p>
-
-                <div className="grid grid-cols-2 gap-4 pt-2 font-sans">
-                  <div className="p-4 rounded-2xl bg-[#faf8f5] border border-[#e8e4db]">
-                    <span className="text-xl sm:text-3xl font-display text-[#B89A5A]">100%</span>
-                    <span className="block text-[10px] uppercase tracking-wider text-[#66667a] font-semibold mt-1">
-                      Pre-Vetted Listings
-                    </span>
-                  </div>
-                  <div className="p-4 rounded-2xl bg-[#faf8f5] border border-[#e8e4db]">
-                    <span className="text-xl sm:text-3xl font-display text-[#B89A5A]">Zero</span>
-                    <span className="block text-[10px] uppercase tracking-wider text-[#66667a] font-semibold mt-1">
-                      Middleman Inflation
-                    </span>
-                  </div>
-                </div>
               </div>
-
-              {/* Bespoke Luxury Advisory Headquarters Banner */}
-              <div className="lg:col-span-6 relative">
-                <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-[#e8e4db] group">
-                  <img
-                    src="/mrv-luxury-advisory.jpg"
-                    alt="Mahesh Realty Verse Luxury Real Estate Advisory Headquarters"
-                    className="w-full h-[320px] sm:h-[460px] object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#09090b]/80 via-transparent to-transparent" />
-                  <div className="absolute bottom-6 left-6 right-6 p-4 rounded-2xl bg-[#09090b]/80 backdrop-blur-md border border-[#B89A5A]/40 text-white space-y-1">
-                    <span className="text-[9px] font-sans font-semibold uppercase tracking-widest text-[#B89A5A]">
-                      MAHESH REALTY VERSE (MRV)
-                    </span>
-                    <p className="text-xs font-sans font-medium text-slate-200">
-                      Curated Real Estate Advisory Desk • Vijayawada • Amaravathi • Chirala
-                    </p>
-                  </div>
-                </div>
-              </div>
+              <p className="text-xs sm:text-sm text-[#66667a] font-sans font-normal max-w-md mt-2 md:mt-0 leading-relaxed">
+                Handpicked real estate options organized across established &amp; high-growth corridors.
+              </p>
             </div>
-          </div>
-        </section>
 
-        {/* SECTION 4: 2-COLUMN MOBILE FEATURED CATALOG GRID */}
-        <section className="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#e8e4db] pb-6">
-            <div>
-              <span className="text-[10px] sm:text-[11px] font-sans font-semibold uppercase tracking-[0.20em] text-[#B89A5A] block">
-                VERIFIED REAL ESTATE LISTINGS
-              </span>
-              <h2 className="font-sans text-2xl sm:text-4xl font-semibold text-[#1a1a24] mt-1">
-                Featured Properties
-              </h2>
-            </div>
-            <Link
-              href="/vijayawada"
-              className="text-xs font-sans font-semibold uppercase tracking-wider text-[#B89A5A] hover:text-[#1a1a24] flex items-center gap-1 transition-colors"
-            >
-              View Full Catalog <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-
-          {loading ? (
-            <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
-              {[1, 2, 3, 4, 5, 6].map((i) => (
-                <div key={i} className="h-64 sm:h-96 rounded-2xl bg-[#ffffff] border border-[#e8e4db] animate-pulse" />
-              ))}
-            </div>
-          ) : featuredProperties.length > 0 ? (
             <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 lg:gap-8">
-              {featuredProperties.map((prop) => (
-                <PropertyCard
-                  key={prop._id}
-                  property={prop}
-                  onInterestedClick={handleInterestedClick}
+              {/* Vijayawada Card */}
+              <Link
+                href="/vijayawada"
+                className="group relative h-[260px] sm:h-[420px] rounded-2xl sm:rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 border border-[#e8e4db] flex flex-col justify-end"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&auto=format&fit=crop&q=80"
+                  alt="Vijayawada Market"
+                  className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                 />
-              ))}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#1a1a24]/90 via-[#1a1a24]/40 to-transparent" />
+                <div className="relative p-4 sm:p-8 text-white z-10 space-y-1 sm:space-y-2">
+                  <span className="text-[8px] sm:text-[10px] font-sans font-medium uppercase tracking-[0.16em] text-[#B89A5A] block">
+                    PRIMARY URBAN
+                  </span>
+                  <h3 className="font-display text-base sm:text-3xl font-normal group-hover:text-[#B89A5A] transition-colors">
+                    Vijayawada Market
+                  </h3>
+                  <p className="text-[9px] sm:text-xs text-slate-300 line-clamp-2 font-sans font-normal leading-relaxed">
+                    Gollapudi, Kanuru, Tadepalli, Kuchanapalli, West Bypass, and Gannavaram.
+                  </p>
+                  <div className="mt-2 sm:mt-4 inline-flex items-center gap-1 sm:gap-2 text-[9px] sm:text-[11px] font-sans font-medium uppercase tracking-[0.12em] text-[#B89A5A]">
+                    Explore <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4 group-hover:translate-x-1 transition-transform" />
+                  </div>
+                </div>
+              </Link>
+
+              {/* Amaravathi Card */}
+              <Link
+                href="/amaravathi"
+                className="group relative h-[260px] sm:h-[420px] rounded-2xl sm:rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 border border-[#e8e4db] flex flex-col justify-end"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&auto=format&fit=crop&q=80"
+                  alt="Amaravathi Capital Core"
+                  className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#1a1a24]/90 via-[#1a1a24]/40 to-transparent" />
+                <div className="relative p-4 sm:p-8 text-white z-10 space-y-1 sm:space-y-2">
+                  <span className="text-[8px] sm:text-[10px] font-sans font-medium uppercase tracking-[0.16em] text-[#B89A5A] block">
+                    CAPITAL CORRIDOR
+                  </span>
+                  <h3 className="font-display text-base sm:text-3xl font-normal group-hover:text-[#B89A5A] transition-colors">
+                    Amaravathi Capital
+                  </h3>
+                  <p className="text-[9px] sm:text-xs text-slate-300 line-clamp-2 font-sans font-normal leading-relaxed">
+                    Secretariat Road, Capital City Core, Neerukonda, and Penumaka.
+                  </p>
+                  <div className="mt-2 sm:mt-4 inline-flex items-center gap-1 sm:gap-2 text-[9px] sm:text-[11px] font-sans font-medium uppercase tracking-[0.12em] text-[#B89A5A]">
+                    Explore <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4 group-hover:translate-x-1 transition-transform" />
+                  </div>
+                </div>
+              </Link>
+
+              {/* Chirala Card */}
+              <Link
+                href="/chirala"
+                className="col-span-2 lg:col-span-1 group relative h-[260px] sm:h-[420px] rounded-2xl sm:rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 border border-[#e8e4db] flex flex-col justify-end"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&auto=format&fit=crop&q=80"
+                  alt="Chirala Beach Zone"
+                  className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#1a1a24]/90 via-[#1a1a24]/40 to-transparent" />
+                <div className="relative p-4 sm:p-8 text-white z-10 space-y-1 sm:space-y-2">
+                  <span className="text-[8px] sm:text-[10px] font-sans font-medium uppercase tracking-[0.16em] text-[#B89A5A] block">
+                    COASTAL CORRIDOR
+                  </span>
+                  <h3 className="font-display text-base sm:text-3xl font-normal group-hover:text-[#B89A5A] transition-colors">
+                    Chirala Beach Zone
+                  </h3>
+                  <p className="text-[9px] sm:text-xs text-slate-300 line-clamp-2 font-sans font-normal leading-relaxed">
+                    Vodarevu Beach Corridor, coastal resort villas, and highway commercial land.
+                  </p>
+                  <div className="mt-2 sm:mt-4 inline-flex items-center gap-1 sm:gap-2 text-[9px] sm:text-[11px] font-sans font-medium uppercase tracking-[0.12em] text-[#B89A5A]">
+                    Explore <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4 group-hover:translate-x-1 transition-transform" />
+                  </div>
+                </div>
+              </Link>
             </div>
-          ) : (
-            <div className="text-center py-16 bg-[#ffffff] border border-[#e8e4db] rounded-3xl p-8 space-y-4">
-              <Building2 className="w-12 h-12 text-[#B89A5A] mx-auto opacity-50" />
-              <h3 className="font-sans text-xl font-semibold text-[#1a1a24]">Listings Updating</h3>
-              <p className="text-xs text-[#66667a] font-sans max-w-sm mx-auto">
-                Our Vijayawada advisory desk is currently vetting new listings. Contact us for direct offline shortlists.
-              </p>
-            </div>
-          )}
+          </div>
         </section>
 
-        {/* SECTION 5: 2-COLUMN MOBILE WHY WORK WITH MRV */}
-        <section className="py-16 sm:py-24 bg-[#ffffff] border-y border-[#e8e4db]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-            <div className="text-center space-y-3 max-w-2xl mx-auto">
+        {/* 4. SELECTED PROPERTIES SHOWCASE — 2 COLUMNS ON MOBILE */}
+        <section className="py-16 sm:py-24 bg-[#faf8f5]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-14">
+              <div>
+                <span className="text-[10px] sm:text-[11px] font-sans font-medium uppercase tracking-[0.14em] text-[#B89A5A]">
+                  CURATED LISTINGS
+                </span>
+                <h2 className="font-display text-3xl sm:text-5xl font-normal text-[#1a1a24] mt-1 sm:mt-2">
+                  Selected Properties
+                </h2>
+              </div>
+              <Link
+                href="/vijayawada"
+                className="text-xs font-sans font-medium uppercase tracking-[0.12em] text-[#B89A5A] hover:text-[#7d591e] inline-flex items-center gap-1.5 mt-3 md:mt-0"
+              >
+                Browse Complete Catalog <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+
+            {loading ? (
+              <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 lg:gap-8">
+                {[1, 2, 3, 4].map((n) => (
+                  <div key={n} className="h-64 sm:h-96 rounded-2xl sm:rounded-3xl bg-[#f4f0ea] animate-pulse" />
+                ))}
+              </div>
+            ) : featuredProperties.length > 0 ? (
+              <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 lg:gap-8">
+                {featuredProperties.slice(0, 6).map((property) => (
+                  <PropertyCard
+                    key={property._id}
+                    property={property}
+                    onInterestedClick={handleInterestedClick}
+                  />
+                ))}
+              </div>
+            ) : (
+              <div className="text-center py-16 text-[#66667a] text-xs font-sans">No active properties available.</div>
+            )}
+          </div>
+        </section>
+
+        {/* 5. WHY CHOOSE MRV */}
+        <section className="py-16 sm:py-24 bg-[#faf8f5] text-[#1a1a24] border-t border-b border-[#e8e4db] font-sans">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16 space-y-2 sm:space-y-3">
               <span className="text-[10px] sm:text-[11px] font-sans font-semibold uppercase tracking-[0.20em] text-[#B89A5A] inline-flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-[#B89A5A]" /> WHY WORK WITH MAHESH REALTY VERSE
+                <ShieldCheck className="w-4 h-4 text-[#B89A5A]" /> CLIENT VALUE PROPOSITION
               </span>
-              <h2 className="font-sans text-2xl sm:text-4xl font-semibold text-[#1a1a24]">
-                The MRV Advantage
+              <h2 className="font-display text-3xl sm:text-5xl font-normal text-[#1a1a24]">
+                Why Work With MRV?
               </h2>
-              <p className="text-xs sm:text-sm text-[#66667a] font-sans font-normal">
-                Dedicated regional real estate specialists handling Vijayawada, Amaravathi, and Chirala.
+              <p className="text-xs sm:text-sm text-[#66667a] font-sans font-normal max-w-lg mx-auto leading-relaxed">
+                We stand apart from regular listing aggregators through our dedicated end-to-end property advisory service.
               </p>
             </div>
 
-            <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 font-sans">
+            <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 lg:gap-8">
               {[
-                { title: 'No Time Wasted', description: 'We directly match you with verified listings fitting your exact specifications.', icon: Clock },
-                { title: 'Multiple Tailored Options', description: 'Instead of pushing a single unit, our consultants present curated portfolios.', icon: SlidersHorizontal },
-                { title: 'Transparent Pricing', description: 'Direct pricing guidelines with no secret markups or unexpected fees.', icon: Banknote },
-                { title: 'Expert Advisory Team', description: 'Dedicated regional real estate specialists handling Vijayawada, Amaravathi, and Chirala.', icon: Users },
-                { title: 'No Hidden Charges', description: 'Complete pricing transparency from legal checks to registration assistance.', icon: ShieldCheck },
-                { title: 'End-to-End Support', description: 'Comprehensive assistance from site visits, documentation, bank loan support to final handover.', icon: CheckCircle2 },
-              ].map((item, index) => {
-                const IconComp = item.icon;
+                {
+                  num: '01',
+                  title: 'No Time Wasted',
+                  desc: 'Pre-vetted verified listings matched directly to your budget and location constraints.',
+                  icon: Clock,
+                },
+                {
+                  num: '02',
+                  title: 'Multiple Tailored Options',
+                  desc: 'Instead of pushing single developer units, our consultants present curated portfolios.',
+                  icon: SlidersHorizontal,
+                },
+                {
+                  num: '03',
+                  title: 'Better & Transparent Pricing',
+                  desc: 'Direct pricing guidelines with zero secret markups or unexpected middleman commissions.',
+                  icon: Banknote,
+                },
+                {
+                  num: '04',
+                  title: 'Expert Advisory Team',
+                  desc: 'Dedicated regional specialists handling Vijayawada, Amaravathi, and Chirala markets.',
+                  icon: Users,
+                },
+                {
+                  num: '05',
+                  title: 'No Hidden Charges',
+                  desc: 'Complete pricing transparency from initial site visit to legal verification.',
+                  icon: ShieldCheck,
+                },
+                {
+                  num: '06',
+                  title: 'End-to-End Support',
+                  desc: 'Full assistance from site visits, documentation, bank loan support to final handover.',
+                  icon: CheckCircle2,
+                },
+              ].map((item, idx) => {
+                const IconComponent = item.icon;
                 return (
-                  <div key={index} className="p-4 sm:p-6 bg-[#faf8f5] border border-[#e8e4db] hover:border-[#B89A5A] rounded-2xl sm:rounded-3xl space-y-2.5 sm:space-y-3 shadow-sm hover:shadow-xl transition-all group">
+                  <div
+                    key={idx}
+                    className="group p-4 sm:p-8 bg-[#ffffff] border border-[#e8e4db] hover:border-[#B89A5A] rounded-2xl sm:rounded-3xl space-y-3 sm:space-y-4 transition-all duration-500 shadow-sm hover:shadow-xl relative overflow-hidden"
+                  >
                     <div className="flex items-center justify-between">
-                      <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-[#ffffff] border border-[#B89A5A]/30 flex items-center justify-center text-[#B89A5A] group-hover:bg-[#B89A5A] group-hover:text-white transition-colors">
-                        <IconComp className="w-4 h-4 sm:w-5 sm:h-5" />
+                      <div className="w-8 h-8 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-[#f5f2eb] border border-[#B89A5A]/30 flex items-center justify-center text-[#B89A5A] group-hover:bg-[#B89A5A] group-hover:text-white transition-all duration-500">
+                        <IconComponent className="w-4 h-4 sm:w-6 sm:h-6" />
                       </div>
-                      <span className="font-display text-xl sm:text-3xl font-normal text-[#B89A5A]">
-                        0{index + 1}
+                      <span className="font-display text-2xl sm:text-4xl font-normal text-[#B89A5A]">
+                        {item.num}
                       </span>
                     </div>
-                    <h3 className="font-sans text-xs sm:text-base font-semibold text-[#1a1a24] group-hover:text-[#B89A5A] transition-colors leading-tight">
-                      {item.title}
-                    </h3>
-                    <p className="text-[10px] sm:text-xs text-[#66667a] font-sans font-normal leading-relaxed">{item.description}</p>
+
+                    <div>
+                      <h3 className="font-sans text-sm sm:text-xl font-semibold text-[#1a1a24] group-hover:text-[#B89A5A] transition-colors leading-tight">
+                        {item.title}
+                      </h3>
+                      <p className="text-[10px] sm:text-xs text-[#66667a] leading-relaxed font-sans font-normal mt-1.5">
+                        {item.desc}
+                      </p>
+                    </div>
+
+                    <div className="w-6 sm:w-10 h-[2px] bg-[#B89A5A]/30 group-hover:w-full group-hover:bg-[#B89A5A] transition-all duration-500 rounded-full mt-2" />
                   </div>
                 );
               })}
+            </div>
+          </div>
+        </section>
+
+        {/* 6. ENQUIRY CALLOUT BANNER */}
+        <section className="py-16 sm:py-24 bg-[#faf8f5] text-center relative overflow-hidden">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8 relative z-10">
+            <h2 className="font-display text-3xl sm:text-6xl font-normal text-[#1a1a24]">
+              Looking for something specific?
+            </h2>
+            <p className="text-xs sm:text-sm text-[#66667a] font-sans font-normal max-w-lg mx-auto">
+              Submit your location, preferred category, and budget requirements. Our team will prepare a custom shortlist for you.
+            </p>
+            <div className="font-sans">
+              <Link
+                href="/enquiry"
+                className="px-8 sm:px-9 py-3.5 sm:py-4 bg-[#1a1a24] hover:bg-[#B89A5A] text-[#ffffff] font-medium text-[11px] uppercase tracking-[0.14em] rounded-full transition-all shadow-xl inline-flex items-center gap-2"
+              >
+                Submit Property Requirement
+                <ArrowRight className="w-4 h-4" />
+              </Link>
             </div>
           </div>
         </section>
@@ -464,6 +497,7 @@ export default function HomePageClient() {
 
       <Footer />
 
+      {/* Interested Modal */}
       <InterestedModal
         property={selectedProperty}
         isOpen={isInterestedOpen}
