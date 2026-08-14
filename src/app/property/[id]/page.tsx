@@ -16,7 +16,7 @@ export const revalidate = 0;
 async function fetchPublicProperty(id: string) {
   try {
     await connectToDatabase();
-    const doc = await Property.findOne({ _id: id, published: true, isPublic: true }).lean();
+    const doc = await Property.findOne({ _id: id, published: { $ne: false } }).lean();
     if (!doc) return null;
     return JSON.parse(JSON.stringify(doc));
   } catch (err) {

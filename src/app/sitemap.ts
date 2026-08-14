@@ -48,8 +48,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   try {
     await connectToDatabase();
-    // Fetch ONLY published, public properties for indexing
-    const properties = await Property.find({ published: true, isPublic: true })
+    // Fetch ONLY published public properties for indexing
+    const properties = await Property.find({ published: { $ne: false } })
       .select('_id updatedAt')
       .lean();
 

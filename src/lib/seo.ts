@@ -74,7 +74,7 @@ export function generateBreadcrumbSchema(items: { name: string; item: string }[]
 }
 
 export function generatePropertySchema(property: any) {
-  if (!property || !property.published || !property.isPublic) return null;
+  if (!property || property.published === false) return null;
 
   const displayName = property.visibility?.projectName && property.projectName
     ? property.projectName
