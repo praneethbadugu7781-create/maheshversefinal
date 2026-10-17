@@ -70,23 +70,23 @@ const PropertyVisibilitySchema = new Schema<IPropertyVisibility>(
 const PropertySchema = new Schema<IProperty>(
   {
     projectCode: { type: String, required: true, unique: true, index: true },
-    projectName: { type: String, required: true, trim: true },
-    customerName: { type: String, required: true, trim: true }, // NEVER PUBLIC
+    projectName: { type: String, default: '', trim: true },
+    customerName: { type: String, default: '', trim: true }, // NEVER PUBLIC
     region: {
       type: String,
-      required: true,
+      default: 'Vijayawada',
       enum: ['Vijayawada', 'Amaravathi', 'Chirala'],
       index: true,
     },
-    area: { type: String, required: true, index: true },
-    location: { type: String, required: true },
-    category: { type: String, required: true, index: true },
-    size: { type: String, required: true },
+    area: { type: String, default: '', index: true },
+    location: { type: String, default: '' },
+    category: { type: String, default: '', index: true },
+    size: { type: String, default: '' },
     bhk: { type: String, default: '' },
     units: { type: String, default: '' },
     floors: { type: String, default: '' },
-    quotedPrice: { type: Schema.Types.Mixed, required: true },
-    finalPrice: { type: Schema.Types.Mixed, required: true }, // NEVER PUBLIC
+    quotedPrice: { type: Schema.Types.Mixed, default: '' },
+    finalPrice: { type: Schema.Types.Mixed, default: '' }, // NEVER PUBLIC
     loanDetails: { type: String, default: '' },
     cardRate: { type: String, default: '' },
     reraNumber: { type: String, default: '' },

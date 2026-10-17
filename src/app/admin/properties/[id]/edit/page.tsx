@@ -265,7 +265,6 @@ export default function EditPropertyPage({ params }: { params: Promise<{ id: str
                 </label>
                 <input
                   type="text"
-                  required
                   value={formData.customerName}
                   onChange={(e) => setFormData({ ...formData, customerName: e.target.value })}
                   className="w-full bg-[#ffffff] border border-red-200 rounded-xl px-4 py-2.5 text-xs text-[#1a1a24] focus:outline-none focus:border-red-500"
@@ -278,7 +277,6 @@ export default function EditPropertyPage({ params }: { params: Promise<{ id: str
                 </label>
                 <input
                   type="text"
-                  required
                   value={formData.finalPrice}
                   onChange={(e) => setFormData({ ...formData, finalPrice: e.target.value })}
                   className="w-full bg-[#ffffff] border border-red-200 rounded-xl px-4 py-2.5 text-xs text-[#1a1a24] focus:outline-none focus:border-red-500"
@@ -296,7 +294,7 @@ export default function EditPropertyPage({ params }: { params: Promise<{ id: str
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="p-4 bg-[#faf8f5] border border-[#e8e4db] rounded-2xl space-y-2">
                 <div className="flex items-center justify-between">
-                  <label className="text-xs font-semibold text-[#1a1a24]">Internal Project Name *</label>
+                  <label className="text-xs font-semibold text-[#1a1a24]">Internal Project Name</label>
                   <button
                     type="button"
                     onClick={() => toggleVisibilityField('projectName')}
@@ -310,7 +308,6 @@ export default function EditPropertyPage({ params }: { params: Promise<{ id: str
                 </div>
                 <input
                   type="text"
-                  required
                   value={formData.projectName}
                   onChange={(e) => setFormData({ ...formData, projectName: e.target.value })}
                   className="w-full bg-[#ffffff] border border-[#e8e4db] rounded-xl px-3 py-2 text-xs text-[#1a1a24] focus:outline-none focus:border-[#B89B5E]"
@@ -318,7 +315,7 @@ export default function EditPropertyPage({ params }: { params: Promise<{ id: str
               </div>
 
               <div className="p-4 bg-[#faf8f5] border border-[#e8e4db] rounded-2xl space-y-2">
-                <label className="text-xs font-semibold text-[#1a1a24] block">Region Zone *</label>
+                <label className="text-xs font-semibold text-[#1a1a24] block">Region Zone</label>
                 <select
                   value={formData.region}
                   onChange={(e) => setFormData({ ...formData, region: e.target.value })}
@@ -331,7 +328,7 @@ export default function EditPropertyPage({ params }: { params: Promise<{ id: str
               </div>
 
               <div className="p-4 bg-[#faf8f5] border border-[#e8e4db] rounded-2xl space-y-2">
-                <label className="text-xs font-semibold text-[#1a1a24] block">Area / Locality *</label>
+                <label className="text-xs font-semibold text-[#1a1a24] block">Area / Locality</label>
                 <select
                   value={formData.area}
                   onChange={(e) => setFormData({ ...formData, area: e.target.value })}
@@ -348,7 +345,7 @@ export default function EditPropertyPage({ params }: { params: Promise<{ id: str
 
               <div className="p-4 bg-[#faf8f5] border border-[#e8e4db] rounded-2xl space-y-2">
                 <div className="flex items-center justify-between">
-                  <label className="text-xs font-semibold text-[#1a1a24]">Category *</label>
+                  <label className="text-xs font-semibold text-[#1a1a24]">Category</label>
                   <button
                     type="button"
                     onClick={() => toggleVisibilityField('category')}
@@ -376,7 +373,7 @@ export default function EditPropertyPage({ params }: { params: Promise<{ id: str
 
             <div className="p-4 bg-[#faf8f5] border border-[#e8e4db] rounded-2xl space-y-2">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-semibold text-[#1a1a24]">Location Details &amp; Map Pin *</label>
+                <label className="text-xs font-semibold text-[#1a1a24]">Location Details &amp; Map Pin</label>
                 <button
                   type="button"
                   onClick={() => toggleVisibilityField('location')}
@@ -390,7 +387,6 @@ export default function EditPropertyPage({ params }: { params: Promise<{ id: str
               </div>
               <input
                 type="text"
-                required
                 value={formData.location}
                 onChange={(e) => setFormData({ ...formData, location: e.target.value })}
                 className="w-full bg-[#ffffff] border border-[#e8e4db] rounded-xl px-3 py-2 text-xs text-[#1a1a24] focus:outline-none focus:border-[#B89B5E]"
@@ -407,7 +403,7 @@ export default function EditPropertyPage({ params }: { params: Promise<{ id: str
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="p-4 bg-[#faf8f5] border border-[#e8e4db] rounded-2xl space-y-2">
                 <div className="flex items-center justify-between">
-                  <label className="text-xs font-semibold text-[#1a1a24]">Size / Sq.Ft *</label>
+                  <label className="text-xs font-semibold text-[#1a1a24]">Size / Sq.Ft</label>
                   <button
                     type="button"
                     onClick={() => toggleVisibilityField('size')}
@@ -421,7 +417,6 @@ export default function EditPropertyPage({ params }: { params: Promise<{ id: str
                 </div>
                 <input
                   type="text"
-                  required
                   value={formData.size}
                   onChange={(e) => setFormData({ ...formData, size: e.target.value })}
                   className="w-full bg-[#ffffff] border border-[#e8e4db] rounded-xl px-3 py-2 text-xs text-[#1a1a24] focus:outline-none focus:border-[#B89B5E]"
@@ -440,7 +435,7 @@ export default function EditPropertyPage({ params }: { params: Promise<{ id: str
 
               <div className="p-4 bg-[#faf8f5] border border-[#e8e4db] rounded-2xl space-y-2">
                 <div className="flex items-center justify-between">
-                  <label className="text-xs font-semibold text-[#1a1a24]">Public Quoted Price *</label>
+                  <label className="text-xs font-semibold text-[#1a1a24]">Public Quoted Price</label>
                   <button
                     type="button"
                     onClick={() => toggleVisibilityField('quotedPrice')}
@@ -454,7 +449,6 @@ export default function EditPropertyPage({ params }: { params: Promise<{ id: str
                 </div>
                 <input
                   type="text"
-                  required
                   value={formData.quotedPrice}
                   onChange={(e) => setFormData({ ...formData, quotedPrice: e.target.value })}
                   className="w-full bg-[#ffffff] border border-[#e8e4db] rounded-xl px-3 py-2 text-xs text-[#1a1a24] focus:outline-none focus:border-[#B89B5E]"

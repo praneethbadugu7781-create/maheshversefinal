@@ -86,46 +86,36 @@ export async function POST(req: NextRequest) {
       published,
     } = body;
 
-    if (
-      !projectName ||
-      !customerName ||
-      !region ||
-      !area ||
-      !location ||
-      !category ||
-      !size ||
-      quotedPrice === undefined ||
-      quotedPrice === '' ||
-      finalPrice === undefined ||
-      finalPrice === ''
-    ) {
-      return NextResponse.json(
-        { success: false, error: 'Required fields: Project Name, Customer Name, Region, Area, Location, Category, Size, Quoted Price, Final Price' },
-        { status: 400 }
-      );
-    }
-
     await connectToDatabase();
 
+    // All fields are optional. Region defaults to Vijayawada (needed for project code).
+    const safeRegion = ['Vijayawada', 'Amaravathi', 'Chirala'].includes(region) ? region : 'Vijayawada';
+
     // Auto generate unique Project Code based on Region
-    const regionCode = region === 'Vijayawada' ? 'VJA' : region === 'Amaravathi' ? 'AMR' : 'CHR';
-    const count = await Property.countDocuments({ region });
-    const projectCode = `MRV-${regionCode}-${String(count + 101).padStart(4, '0')}`;
+    const regionCode = safeRegion === 'Vijayawada' ? 'VJA' : safeRegion === 'Amaravathi' ? 'AMR' : 'CHR';
+    let seq = (await Property.countDocuments({ region: safeRegion })) + 101;
+    let projectCode = `MRV-${regionCode}-${String(seq).padStart(4, '0')}`;
+    while (await Property.exists({ projectCode })) {
+      seq++;
+      projectCode = `MRV-${regionCode}-${String(seq).padStart(4, '0')}`;
+    }
+
+    const str = (v: any) => (v === undefined || v === null ? '' : String(v).trim());
 
     const property = await Property.create({
       projectCode,
-      projectName: String(projectName).trim(),
-      customerName: String(customerName).trim(),
-      region,
-      area: String(area).trim(),
-      location: String(location).trim(),
-      category: String(category).trim(),
-      size: String(size).trim(),
+      projectName: str(projectName),
+      customerName: str(customerName),
+      region: safeRegion,
+      area: str(area),
+      location: str(location),
+      category: str(category),
+      size: str(size),
       bhk: bhk ? String(bhk).trim() : '',
       units: units ? String(units).trim() : '',
       floors: floors ? String(floors).trim() : '',
-      quotedPrice,
-      finalPrice,
+      quotedPrice: quotedPrice ?? '',
+      finalPrice: finalPrice ?? '',
       loanDetails: loanDetails ? String(loanDetails).trim() : '',
       cardRate: cardRate ? String(cardRate).trim() : '',
       reraNumber: reraNumber ? String(reraNumber).trim() : '',

@@ -144,10 +144,6 @@ export default function NewPropertyPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.projectName || !formData.customerName || !formData.area || !formData.quotedPrice || !formData.finalPrice) {
-      setError('Please fill in all mandatory fields (Project Name, Customer Name, Area, Quoted Price, Final Price).');
-      return;
-    }
 
     setLoading(true);
     setError('');
@@ -224,7 +220,6 @@ export default function NewPropertyPage() {
                 </label>
                 <input
                   type="text"
-                  required
                   placeholder="e.g. Koteswara Rao (Owner Contact)"
                   value={formData.customerName}
                   onChange={(e) => setFormData({ ...formData, customerName: e.target.value })}
@@ -238,7 +233,6 @@ export default function NewPropertyPage() {
                 </label>
                 <input
                   type="text"
-                  required
                   placeholder="e.g. ₹ 78,000,000 (Bottomline price)"
                   value={formData.finalPrice}
                   onChange={(e) => setFormData({ ...formData, finalPrice: e.target.value })}
@@ -258,7 +252,7 @@ export default function NewPropertyPage() {
               {/* Project Name */}
               <div className="p-4 bg-[#faf8f5] border border-[#e8e4db] rounded-2xl space-y-2">
                 <div className="flex items-center justify-between">
-                  <label className="text-xs font-semibold text-[#1a1a24]">Internal Project Name *</label>
+                  <label className="text-xs font-semibold text-[#1a1a24]">Internal Project Name</label>
                   <button
                     type="button"
                     onClick={() => toggleVisibilityField('projectName')}
@@ -272,7 +266,6 @@ export default function NewPropertyPage() {
                 </div>
                 <input
                   type="text"
-                  required
                   placeholder="e.g. Sri Balaji Luxury Enclave"
                   value={formData.projectName}
                   onChange={(e) => setFormData({ ...formData, projectName: e.target.value })}
@@ -282,7 +275,7 @@ export default function NewPropertyPage() {
 
               {/* Region */}
               <div className="p-4 bg-[#faf8f5] border border-[#e8e4db] rounded-2xl space-y-2">
-                <label className="text-xs font-semibold text-[#1a1a24] block">Region Zone *</label>
+                <label className="text-xs font-semibold text-[#1a1a24] block">Region Zone</label>
                 <select
                   value={formData.region}
                   onChange={(e) => setFormData({ ...formData, region: e.target.value as any })}
@@ -296,7 +289,7 @@ export default function NewPropertyPage() {
 
               {/* Area */}
               <div className="p-4 bg-[#faf8f5] border border-[#e8e4db] rounded-2xl space-y-2">
-                <label className="text-xs font-semibold text-[#1a1a24] block">Area / Locality *</label>
+                <label className="text-xs font-semibold text-[#1a1a24] block">Area / Locality</label>
                 <select
                   value={formData.area}
                   onChange={(e) => setFormData({ ...formData, area: e.target.value })}
@@ -314,7 +307,7 @@ export default function NewPropertyPage() {
               {/* Category */}
               <div className="p-4 bg-[#faf8f5] border border-[#e8e4db] rounded-2xl space-y-2">
                 <div className="flex items-center justify-between">
-                  <label className="text-xs font-semibold text-[#1a1a24]">Category *</label>
+                  <label className="text-xs font-semibold text-[#1a1a24]">Category</label>
                   <button
                     type="button"
                     onClick={() => toggleVisibilityField('category')}
@@ -343,7 +336,7 @@ export default function NewPropertyPage() {
             {/* Location Description */}
             <div className="p-4 bg-[#faf8f5] border border-[#e8e4db] rounded-2xl space-y-2">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-semibold text-[#1a1a24]">Location Details &amp; Map Pin *</label>
+                <label className="text-xs font-semibold text-[#1a1a24]">Location Details &amp; Map Pin</label>
                 <button
                   type="button"
                   onClick={() => toggleVisibilityField('location')}
@@ -357,7 +350,6 @@ export default function NewPropertyPage() {
               </div>
               <input
                 type="text"
-                required
                 placeholder="e.g. Near NH-65 Bypass Road, Gollapudi, Vijayawada"
                 value={formData.location}
                 onChange={(e) => setFormData({ ...formData, location: e.target.value })}
@@ -376,7 +368,7 @@ export default function NewPropertyPage() {
               {/* Size */}
               <div className="p-4 bg-[#faf8f5] border border-[#e8e4db] rounded-2xl space-y-2">
                 <div className="flex items-center justify-between">
-                  <label className="text-xs font-semibold text-[#1a1a24]">Size / Sq.Ft *</label>
+                  <label className="text-xs font-semibold text-[#1a1a24]">Size / Sq.Ft</label>
                   <button
                     type="button"
                     onClick={() => toggleVisibilityField('size')}
@@ -390,7 +382,6 @@ export default function NewPropertyPage() {
                 </div>
                 <input
                   type="text"
-                  required
                   placeholder="e.g. 1,850 sq.ft or 266 sq. yards"
                   value={formData.size}
                   onChange={(e) => setFormData({ ...formData, size: e.target.value })}
@@ -413,7 +404,7 @@ export default function NewPropertyPage() {
               {/* Quoted Price */}
               <div className="p-4 bg-[#faf8f5] border border-[#e8e4db] rounded-2xl space-y-2">
                 <div className="flex items-center justify-between">
-                  <label className="text-xs font-semibold text-[#1a1a24]">Public Quoted Price *</label>
+                  <label className="text-xs font-semibold text-[#1a1a24]">Public Quoted Price</label>
                   <button
                     type="button"
                     onClick={() => toggleVisibilityField('quotedPrice')}
@@ -427,7 +418,6 @@ export default function NewPropertyPage() {
                 </div>
                 <input
                   type="text"
-                  required
                   placeholder="e.g. ₹ 85,000,000"
                   value={formData.quotedPrice}
                   onChange={(e) => setFormData({ ...formData, quotedPrice: e.target.value })}
